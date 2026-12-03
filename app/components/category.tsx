@@ -3,59 +3,19 @@
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
-
-const CATEGORIES = [
-  {
-    name: "Skincare",
-    description: "Cleansers, serums and moisturisers for a calm, even look.",
-    href: "#",
-    image:
-      "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=80",
-  },
-  {
-    name: "Makeup",
-    description: "Lipsticks, palettes and brushes for everyday and evening.",
-    href: "#",
-    image:
-      "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80",
-  },
-  {
-    name: "Hair care",
-    description: "Gentle shampoos and treatments for smooth, healthy hair.",
-    href: "#",
-    image:
-      "https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=700&q=80",
-  },
-  {
-    name: "Fragrance",
-    description: "Light, long-lasting scents from fresh florals to warm woods.",
-    href: "#",
-    image:
-      "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80",
-  },
-  {
-    name: "Body care",
-    description: "Lotions, scrubs and oils that keep skin soft all day.",
-    href: "#",
-    image:
-      "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80",
-  },
-  {
-    name: "Nail care",
-    description: "Polishes and care essentials for strong, tidy nails.",
-    href: "#",
-    image:
-      "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=700&q=80",
-  },
-];
+import { site } from "@/data/index";
+import type { GloworaCategoriesData } from "@/data/index";
 
 export default function Categories() {
-  const scrollerRef = useRef(null);
+  const scrollerRef = useRef<HTMLUListElement>(null);
+  const data: GloworaCategoriesData = site.categories;
+  if (!data) return null;
 
   // Buttons hamesha dikhte hain. Aakhir me next dabane par wapas start pe,
   // aur start me previous dabane par aakhir pe chale jaate hain.
-  const scrollByCard = (direction) => {
+  const scrollByCard = (direction: number) => {
     const el = scrollerRef.current;
     if (!el) return;
 
@@ -83,27 +43,33 @@ export default function Categories() {
   return (
     <section
       id="categories"
-      className="mt-6 scroll-mt-20 sm:mt-8 md:mt-10 lg:mt-12"
+      className="mt-6 scroll-mt-24 sm:mt-8 md:mt-10 lg:mt-12 lg:scroll-mt-28"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10 xl:px-6">
         {/* Centered heading */}
-        <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+          className="mx-auto flex max-w-2xl flex-col items-center text-center"
+        >
           <span className="inline-flex w-fit items-center rounded-full bg-rose-900 px-5 py-2 text-sm font-medium text-white">
-            Our categories
+            {data.badge}
           </span>
           <h2 className=" font-serif text-3xl leading-tight tracking-tight text-stone-900 sm:text-4xl lg:text-5xl">
-            Shop by category
+            {data.title}
           </h2>
           <p className="max-w-lg text-base leading-relaxed text-stone-600">
-            From daily skincare to evening makeup, find what fits your routine for the first time cosmetic gallery about to the better.
+            {data.description}
           </p>
-        </div>
+        </motion.div>
 
         {/* Slider */}
         <div className="relative mt-8">
           <button
             type="button"
-            aria-label="Previous categories"
+            aria-label={data.prevLabel}
             onClick={() => scrollByCard(-1)}
             className={`${arrowClass} left-2 sm:-left-5`}
           >
@@ -114,9 +80,13 @@ export default function Categories() {
             ref={scrollerRef}
             className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {CATEGORIES.map((cat) => (
-              <li
-                key={cat.name}
+            {data.categories.map((cat, idx) => (
+              <motion.li
+                key={cat.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: Math.min(idx * 0.08, 0.32) }}
                 className="flex w-[75%] shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
               >
                 <Link
@@ -144,13 +114,13 @@ export default function Categories() {
                     </p>
                   </div>
                 </Link>
-              </li>
+              </motion.li>
             ))}
           </ul>
 
           <button
             type="button"
-            aria-label="Next categories"
+            aria-label={data.nextLabel}
             onClick={() => scrollByCard(1)}
             className={`${arrowClass} right-2 sm:-right-5`}
           >

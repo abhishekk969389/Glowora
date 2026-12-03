@@ -1,0 +1,435 @@
+{
+  "GloworaCosmetics": {
+    "templateComponents": ["template-1"],
+    "sections": {
+      "Brand": {
+        "variants": {
+          "GloworaBrand1": {
+            "name": "Aurelle",
+            "logo": {
+              "src": "/logo.png",
+              "alt": "Aurelle logo"
+            },
+            "footerLogo": {
+              "src": "/footer-logo.png",
+              "alt": "Aurelle logo"
+            },
+            "siteTitle": "Glowora — Gentle Skincare, Makeup & Body Care",
+            "siteDescription": "Skincare, makeup and body care made with gentle ingredients in small batches for your daily routine."
+          }
+        }
+      },
+      "Header": {
+        "variants": {
+          "GloworaHeader1": {
+            "navItems": [
+              { "id": "home", "label": "Home", "href": "#home" },
+              { "id": "about", "label": "About", "href": "#about" },
+              { "id": "categories", "label": "Categories", "href": "#categories" },
+              { "id": "featured", "label": "Featured Collection", "href": "#featured" },
+              { "id": "gallery", "label": "Gallery", "href": "#gallery" }
+            ],
+            "cta": {
+              "label": "Contact Us",
+              "href": "#contact"
+            },
+            "mobileMenuOpenLabel": "Open menu",
+            "mobileMenuCloseLabel": "Close menu"
+          }
+        }
+      },
+      "Banner": {
+        "variants": {
+          "GloworaBanner1": {
+            "slides": [
+              {
+                "id": "slide-1",
+                "src": "/img4.jpg",
+                "alt": "Makeup brushes and a lipstick on a soft pink surface"
+              },
+              {
+                "id": "slide-2",
+                "src": "/img5..jpg",
+                "alt": "Skincare bottles arranged on a shelf"
+              },
+              {
+                "id": "slide-3",
+                "src": "/img6.jpg",
+                "alt": "Cosmetic products laid out together"
+              }
+            ],
+            "intervalMs": 5000,
+            "titlePrefix": "Skin that looks like itself,",
+            "titleHighlight": "on its best day.",
+            "description": "Skincare, makeup and body care made with gentle ingredients you can pronounce. Find the products that fit your routine.",
+            "primaryBtn": {
+              "label": "Shop categories",
+              "href": "#categories"
+            },
+            "secondaryBtn": {
+              "label": "View featured collection",
+              "href": "#featured"
+            },
+            "slideDotLabelPrefix": "Show slide"
+          }
+        }
+      },
+      "AboutSection": {
+        "variants": {
+          "GloworaAbout1": {
+            "badge": "About us",
+            "title": "Beauty that starts with how your skin feels.",
+            "description": "We started Aurelle to make cosmetics that are simple to use and kind to skin. Each product is developed with care, tested properly and made in small batches.",
+            "secondaryDescription": "Each product is developed with care, tested properly and made in small batches.",
+            "mainImage": {
+              "src": "/img4.jpg",
+              "alt": "Skincare products arranged on a bathroom shelf"
+            },
+            "secondaryImage": {
+              "src": "/img5..jpg",
+              "alt": "Close-up of a cosmetic product being applied"
+            },
+            "values": [
+              {
+                "id": "gentle",
+                "icon": "FiDroplet",
+                "title": "Gentle ingredients",
+                "text": "Short ingredient lists with plant-based actives, free from harsh additives."
+              },
+              {
+                "id": "tested",
+                "icon": "FiShield",
+                "title": "Dermatologist tested",
+                "text": "Every formula is tested on a range of skin types before it reaches you."
+              },
+              {
+                "id": "quality",
+                "icon": "FiAward",
+                "title": "Small-batch quality",
+                "text": "Made in limited batches, so each product stays fresh and consistent."
+              },
+              {
+                "id": "daily",
+                "icon": "FiSun",
+                "title": "Made for daily use",
+                "text": "Light textures and easy routines that fit into a busy morning."
+              }
+            ]
+          }
+        }
+      },
+      "Categories": {
+        "variants": {
+          "GloworaCategories1": {
+            "badge": "Categories",
+            "title": "Browse by category",
+            "description": "Explore our skincare, makeup and body care essentials.",
+            "prevLabel": "Previous categories",
+            "nextLabel": "Next categories",
+            "categories": [
+              {
+                "id": "skincare",
+                "name": "Skincare",
+                "description": "Cleansers, serums and moisturisers for a calm, even look.",
+                "href": "#",
+                "image": "/img6.jpg"
+              },
+              {
+                "id": "makeup",
+                "name": "Makeup",
+                "description": "Lipsticks, palettes and brushes for everyday and evening.",
+                "href": "#",
+                "image": "/img7.jpg"
+              },
+              {
+                "id": "hair-care",
+                "name": "Hair care",
+                "description": "Gentle shampoos and treatments for smooth, healthy hair.",
+                "href": "#",
+                "image": "/img8.jpg"
+              },
+              {
+                "id": "fragrance",
+                "name": "Fragrance",
+                "description": "Light, long-lasting scents from fresh florals to warm woods.",
+                "href": "#",
+                "image": "/img9.jpg"
+              },
+              {
+                "id": "body-care",
+                "name": "Body care",
+                "description": "Lotions, scrubs and oils that keep skin soft all day.",
+                "href": "#",
+                "image": "/img10.jpg"
+              },
+              {
+                "id": "nail-care",
+                "name": "Nail care",
+                "description": "Polishes and care essentials for strong, tidy nails.",
+                "href": "#",
+                "image": "/img11.jpg"
+              }
+            ]
+          }
+        }
+      },
+      "FeaturedCollection": {
+        "variants": {
+          "GloworaFeatured1": {
+            "badge": "Featured collection",
+            "title": "Customer favourites",
+            "description": "Our most-loved formulas for everyday skincare, makeup and body care.",
+            "initialCount": 4,
+            "moreLabel": "More collection",
+            "lessLabel": "Show less",
+            "products": [
+              {
+                "id": "1",
+                "name": "Glow Renew Serum",
+                "category": "Skincare",
+                "description": "A lightweight vitamin C serum that brightens dull skin and evens out tone.",
+                "tag": "Bestseller",
+                "image": "/img12.jpg"
+              },
+              {
+                "id": "2",
+                "name": "Velvet Matte Lipstick",
+                "category": "Makeup",
+                "description": "Rich, comfortable colour with a soft matte finish that lasts through the day.",
+                "tag": "New",
+                "image": "/img1.jpg"
+              },
+              {
+                "id": "3",
+                "name": "Daily Hydra Cream",
+                "category": "Skincare",
+                "description": "A soft, non-greasy moisturiser that keeps skin hydrated for up to 24 hours.",
+                "tag": "",
+                "image": "/img2.jpg"
+              },
+              {
+                "id": "4",
+                "name": "Soft Focus Powder",
+                "category": "Makeup",
+                "description": "A silky finishing powder that blurs shine and leaves a natural, smooth look.",
+                "tag": "",
+                "image": "/img3.jpg"
+              },
+              {
+                "id": "5",
+                "name": "Rose Body Oil",
+                "category": "Body care",
+                "description": "A fast-absorbing oil with a light rose scent that leaves skin soft and glowing.",
+                "tag": "Bestseller",
+                "image": "/img4.jpg"
+              },
+              {
+                "id": "6",
+                "name": "Gentle Foam Cleanser",
+                "category": "Skincare",
+                "description": "Removes makeup and dirt without stripping skin, suitable for everyday use.",
+                "tag": "",
+                "image": "/img5..jpg"
+              },
+              {
+                "id": "7",
+                "name": "Nourish Night Mask",
+                "category": "Skincare",
+                "description": "An overnight mask that restores moisture so skin feels fresh by morning.",
+                "tag": "New",
+                "image": "/img6.jpg"
+              },
+              {
+                "id": "8",
+                "name": "Dew Drop Toner",
+                "category": "Skincare",
+                "description": "A calming alcohol-free toner that refreshes skin and preps it for serums.",
+                "tag": "",
+                "image": "/img7.jpg"
+              }
+            ]
+          }
+        }
+      },
+      "Gallery": {
+        "variants": {
+          "GloworaGallery1": {
+            "badge": "Gallery",
+            "title": "Inside our collection",
+            "description": "A closer look at our textures, packaging and everyday favourites.",
+            "viewLabelPrefix": "View",
+            "closeLabel": "Close image preview",
+            "images": [
+              {
+                "id": "photo-1556228720-195a672e8a03",
+                "src": "/img8.jpg",
+                "alt": "Skincare bottles on a shelf",
+                "tall": true
+              },
+              {
+                "id": "photo-1596462502278-27bfdc403348",
+                "src": "/img9.jpg",
+                "alt": "Makeup brushes and lipstick on a pink surface",
+                "tall": false
+              },
+              {
+                "id": "photo-1620916566398-39f1143ab7be",
+                "src": "/img10.jpg",
+                "alt": "Face serum bottle with dropper",
+                "tall": false
+              },
+              {
+                "id": "photo-1522335789203-aabd1fc54bc9",
+                "src": "/img11.jpg",
+                "alt": "Cosmetic products laid out together",
+                "tall": true
+              },
+              {
+                "id": "photo-1608248543803-ba4f8c70ae0b",
+                "src": "/img12.jpg",
+                "alt": "Body oil bottle with soft lighting",
+                "tall": false
+              },
+              {
+                "id": "photo-1571781926291-c477ebfd024b",
+                "src": "/img1.jpg",
+                "alt": "Skincare products arranged on a counter",
+                "tall": false
+              }
+            ]
+          }
+        }
+      },
+      "Testimonial": {
+        "variants": {
+          "GloworaTestimonial1": {
+            "badge": "Testimonials",
+            "title": "What our customers say",
+            "description": "Hear from people who have made Aurelle part of their daily routine.",
+            "prevLabel": "Previous testimonial",
+            "nextLabel": "Next testimonial",
+            "collageImages": [
+              {
+                "id": "collage-1",
+                "src": "/img2.jpg",
+                "alt": "Skincare bottles on a shelf"
+              },
+              {
+                "id": "collage-2",
+                "src": "/img3.jpg",
+                "alt": "Makeup brushes and lipstick"
+              }
+            ],
+            "callCta": {
+              "icon": "FiPhoneCall",
+              "label": "Call us anytime",
+              "number": "+1 000-000-000",
+              "href": "tel:+10000000000"
+            },
+            "reviews": [
+              {
+                "id": "review-1",
+                "name": "Riya Sharma",
+                "role": "Skincare customer",
+                "text": "I have sensitive skin and most products irritate it, but the Glow Renew Serum has been gentle and effective. My skin looks brighter and feels calmer after just a few weeks.",
+                "image": "/img4.jpg",
+                "rating": 5
+              },
+              {
+                "id": "review-2",
+                "name": "Ananya Verma",
+                "role": "Makeup customer",
+                "text": "The lipstick shades are beautiful and they stay put all day without drying my lips. I also love the packaging, it looks lovely on my vanity.",
+                "image": "/img5..jpg",
+                "rating": 5
+              },
+              {
+                "id": "review-3",
+                "name": "Meera Kapoor",
+                "role": "Body care customer",
+                "text": "The rose body oil smells wonderful and absorbs quickly. Delivery was fast and the team answered all my questions about ingredients patiently.",
+                "image": "/img6.jpg",
+                "rating": 5
+              }
+            ]
+          }
+        }
+      },
+      "Contact": {
+        "variants": {
+          "GloworaContact1": {
+            "badge": "Get in touch",
+            "title": "Don’t hesitate to contact us",
+            "description": "Have a question about a product or an order? We’re here to help.",
+            "image": {
+              "src": "/img7.jpg",
+              "alt": "Cosmetic products arranged neatly"
+            },
+            "info": [
+              {
+                "id": "phone",
+                "icon": "FiPhone",
+                "title": "Call us",
+                "text": "+1 000-000-000",
+                "href": "tel:+10000000000"
+              },
+              {
+                "id": "email",
+                "icon": "FiMail",
+                "title": "Email us",
+                "text": "hello@aurelle.com",
+                "href": "mailto:hello@aurelle.com"
+              },
+              {
+                "id": "location",
+                "icon": "FiMapPin",
+                "title": "Our location",
+                "text": "24 Rose Street, Springfield, IL 62704",
+                "href": ""
+              }
+            ],
+            "form": {
+              "heading": "Send us a message",
+              "nameLabel": "Your name",
+              "namePlaceholder": "Enter your name",
+              "emailLabel": "Your email",
+              "emailPlaceholder": "Enter your email",
+              "phoneLabel": "Your phone number",
+              "phonePlaceholder": "Your phone number",
+              "messageLabel": "Message",
+              "messagePlaceholder": "How can we help you?",
+              "submitLabel": "Send message",
+              "successMessage": "Thanks for reaching out. We’ll reply shortly."
+            }
+          }
+        }
+      },
+      "Footer": {
+        "variants": {
+          "GloworaFooter1": {
+            "description": "Gentle skincare and makeup made in small batches, for people who want products they can trust every day.",
+            "quickLinksTitle": "Quick links",
+            "quickLinks": [
+              { "id": "home", "label": "Home", "href": "#home" },
+              { "id": "about", "label": "About", "href": "#about" },
+              { "id": "categories", "label": "Categories", "href": "#categories" },
+              { "id": "featured", "label": "Featured Collection", "href": "#featured" },
+              { "id": "gallery", "label": "Gallery", "href": "#gallery" },
+              { "id": "testimonials", "label": "Testimonials", "href": "#testimonials" },
+              { "id": "contact", "label": "Contact", "href": "#contact" }
+            ],
+            "connectTitle": "Connect with us",
+            "connectText": "Follow along for new launches, routine tips and behind-the-scenes updates.",
+            "socials": [
+              { "id": "instagram", "label": "Instagram", "href": "#", "icon": "FaInstagram" },
+              { "id": "facebook", "label": "Facebook", "href": "#", "icon": "FaFacebookF" },
+              { "id": "pinterest", "label": "Pinterest", "href": "#", "icon": "FaPinterestP" },
+              { "id": "twitter", "label": "Twitter", "href": "#", "icon": "FaTwitter" }
+            ],
+            "copyright": "© 2026 All rights reserved. Powered by Lestow"
+          }
+        }
+      }
+    }
+  }
+}

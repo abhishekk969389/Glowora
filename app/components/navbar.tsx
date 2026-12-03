@@ -1,26 +1,53 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-
-const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Categories", href: "#categories" },
-  { label: "Featured Collection", href: "#featured" },
-  { label: "Gallery", href: "#gallery" },
-];
-
-// Brand ka naam yahan change kar lena
-const BRAND = "Aurelle";
+import { motion } from "framer-motion";
+import { site } from "@/data/index";
+import type { GloworaBrandData, GloworaHeaderData } from "@/data/index";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState("#home");
+  const data: GloworaHeaderData = site.navbar;
+  const brand: GloworaBrandData = site.brand;
+
+  useEffect(() => {
+    if (!data) return;
+    const ids = data.navItems
+      .map((item) => item.href.replace(/^#/, ""))
+      .filter(Boolean);
+
+    const updateActive = () => {
+      const scrollPos = window.scrollY + 140;
+      let current = `#${ids[0] ?? "home"}`;
+
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          current = `#${id}`;
+        }
+      }
+
+      setActiveHref(current);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", updateActive, { passive: true });
+    return () => window.removeEventListener("scroll", updateActive);
+  }, [data]);
+
+  if (!data || !brand) return null;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-rose-100 bg-white/85 backdrop-blur">
+    <motion.header
+      initial={{ y: -20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
+      className="sticky top-0 z-50 border-b border-rose-100 bg-white/85 backdrop-blur"
+    >
       <nav
         aria-label="Main"
         className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10 xl:px-6"
@@ -28,13 +55,17 @@ export default function Navbar() {
         <div className="flex h-18 sm:h-20 md:h-22 items-center justify-between  lg:h-24">
           {/* Logo */}
           <Link
-            href="#home"
+            href="/"
             className="flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-700"
-            onClick={() => setOpen(false)}
+            onClick={() => {
+              setOpen(false);
+              setActiveHref("#home");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
           >
             <Image
-              src="/logo.png"
-              alt="Aurelle logo"
+              src={brand.logo.src}
+              alt={brand.logo.alt}
               width={220}
               height={64}
               className="h-24 w-auto object-contain sm:h-28 md:h-34 lg:h-34"
@@ -44,25 +75,35 @@ export default function Navbar() {
 
           {/* Desktop links */}
           <ul className="hidden items-center gap-8 lg:flex">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="group relative py-2 text-sm font-medium text-stone-900 transition-colors hover:text-rose-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-700 md:text-base lg:text-[16px] font-semibold"
-                >
-                  {link.label}
-                  <span className="absolute bottom-0 left-0 h-[2px] w-0 rounded-full bg-rose-600 transition-all duration-300 group-hover:w-full" />
-                </Link>
-              </li>
-            ))}
+            {data.navItems.map((link) => {
+              const isActive = activeHref === link.href;
+              return (
+                <li key={link.id}>
+                  <Link
+                    href={link.href}
+                    onClick={() => setActiveHref(link.href)}
+                    className={`group relative py-2 text-sm font-semibold transition-colors hover:text-rose-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-700 md:text-base lg:text-[16px] xl:text-[18px] ${
+                      isActive ? "text-rose-800" : "text-stone-900"
+                    }`}
+                  >
+                    {link.label}
+                    <span
+                      className={`absolute bottom-0 left-0 h-[2px] rounded-full bg-rose-600 transition-all duration-300 group-hover:w-full ${
+                        isActive ? "w-full" : "w-0"
+                      }`}
+                    />
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
           {/* Desktop contact button */}
           <Link
-            href="#contact"
+            href={data.cta.href}
             className="hidden rounded-full bg-rose-900 px-8 py-2.5 text-sm font-medium text-white transition-colors hover:bg-rose-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900 md:text-base lg:inline-flex"
           >
-            Contact
+            {data.cta.label}
           </Link>
 
           {/* Mobile menu button */}
@@ -71,7 +112,7 @@ export default function Navbar() {
             className="inline-flex h-10 w-10 items-center justify-center rounded-full text-stone-800 hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-rose-700 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
+            aria-label={open ? data.mobileMenuCloseLabel : data.mobileMenuOpenLabel}
             onClick={() => setOpen((v) => !v)}
           >
             <svg
@@ -97,8 +138,8 @@ export default function Navbar() {
           className={`${open ? "block" : "hidden"} pb-6 lg:hidden`}
         >
           <ul className="flex flex-col border-t border-rose-100 pt-2">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
+            {data.navItems.map((link) => (
+              <li key={link.id}>
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
@@ -110,14 +151,14 @@ export default function Navbar() {
             ))}
           </ul>
           <Link
-            href="#contact"
+            href={data.cta.href}
             onClick={() => setOpen(false)}
             className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-rose-900 px-6 py-3 text-sm font-medium text-white hover:bg-rose-800"
           >
-            Contact
+            {data.cta.label}
           </Link>
         </div>
       </nav>
-    </header>
+    </motion.header>
   );
 }
