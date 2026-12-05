@@ -1,27 +1,46 @@
 "use client";
 
-import { useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { FiChevronDown, FiChevronUp } from "react-icons/fi";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { site } from "@/data/index";
 import type { GloworaFeaturedData } from "@/data/index";
 
-type Product = GloworaFeaturedData["products"][0];
-
 export default function FeaturedCollection() {
-  const [showAll, setShowAll] = useState(false);
+  const scrollerRef = useRef<HTMLUListElement>(null);
   const data: GloworaFeaturedData = site.featured;
   if (!data) return null;
 
-  const visibleProducts: Product[] = showAll
-    ? data.products
-    : data.products.slice(0, data.initialCount);
+  const scrollByCard = (direction: number) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+
+    const atStart = el.scrollLeft <= 4;
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+
+    if (direction === 1 && atEnd) {
+      el.scrollTo({ left: 0, behavior: "smooth" });
+      return;
+    }
+    if (direction === -1 && atStart) {
+      el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+      return;
+    }
+
+    const card = el.firstElementChild;
+    const gap = 24; // gap-6
+    const step = card ? card.getBoundingClientRect().width + gap : el.clientWidth;
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
+  };
+
+  const arrowClass =
+    "absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-rose-100 bg-white text-rose-900 shadow-md transition-colors hover:bg-rose-900 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900 sm:flex";
 
   return (
     <section
       id="featured"
-      className="mt-6 scroll-mt-24 sm:mt-8 md:mt-10 lg:mt-12 lg:scroll-mt-28"
+      className="mt-8 scroll-mt-24 sm:mt-10 md:mt-12 lg:mt-14 lg:scroll-mt-28"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10 xl:px-6">
         {/* Centered heading (Categories jaisa) */}
@@ -43,17 +62,30 @@ export default function FeaturedCollection() {
           </p>
         </motion.div>
 
-        {/* Arch cards */}
-        <ul className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {visibleProducts.map((product, idx) => (
-            <motion.li
-              key={product.id}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: (idx % 4) * 0.08 }}
-              className="flex"
-            >
+        {/* Slider */}
+        <div className="relative mt-8">
+          <button
+            type="button"
+            aria-label="Previous collection"
+            onClick={() => scrollByCard(-1)}
+            className={`${arrowClass} left-2 sm:-left-5`}
+          >
+            <FiChevronLeft className="h-5 w-5" aria-hidden="true" />
+          </button>
+
+          <ul
+            ref={scrollerRef}
+            className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {data.products.map((product, idx) => (
+              <motion.li
+                key={product.id}
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: Math.min(idx * 0.08, 0.32) }}
+                className="flex w-full shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
+              >
               <article className="group flex w-full flex-col rounded-[2rem] bg-rose-50 p-4 transition-colors duration-300 hover:bg-rose-900">
                 {/* Arch image */}
                 <div className="relative">
@@ -66,12 +98,6 @@ export default function FeaturedCollection() {
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-
-                  {product.tag && (
-                    <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-rose-50 bg-rose-900 px-4 py-1 text-xs font-medium text-white transition-colors duration-300 group-hover:border-rose-900 group-hover:bg-white group-hover:text-rose-900">
-                      {product.tag}
-                    </span>
-                  )}
                 </div>
 
                 {/* Centered text */}
@@ -88,23 +114,16 @@ export default function FeaturedCollection() {
                 </div>
               </article>
             </motion.li>
-          ))}
-        </ul>
+            ))}
+          </ul>
 
-        {/* More collection / Show less */}
-        <div className="mt-10 flex justify-center">
           <button
             type="button"
-            onClick={() => setShowAll((v) => !v)}
-            aria-expanded={showAll}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-rose-900 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-rose-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900"
+            aria-label="Next collection"
+            onClick={() => scrollByCard(1)}
+            className={`${arrowClass} right-2 sm:-right-5`}
           >
-            {showAll ? data.lessLabel : data.moreLabel}
-            {showAll ? (
-              <FiChevronUp className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <FiChevronDown className="h-4 w-4" aria-hidden="true" />
-            )}
+            <FiChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
       </div>

@@ -137,18 +137,28 @@ export default function Navbar() {
           id="mobile-menu"
           className={`${open ? "block" : "hidden"} pb-6 lg:hidden`}
         >
-          <ul className="flex flex-col border-t border-rose-100 pt-2">
-            {data.navItems.map((link) => (
-              <li key={link.id}>
-                <Link
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="block py-3 text-base font-medium text-stone-700 hover:text-rose-800"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+          <ul className="flex flex-col gap-1 border-t border-rose-100 pt-2">
+            {data.navItems.map((link) => {
+              const isActive = activeHref === link.href;
+              return (
+                <li key={link.id}>
+                  <Link
+                    href={link.href}
+                    onClick={() => {
+                      setActiveHref(link.href);
+                      setOpen(false);
+                    }}
+                    className={`block rounded-lg px-3 py-3 text-base transition-colors ${
+                      isActive
+                        ? "bg-rose-50 font-semibold text-rose-800"
+                        : "font-medium text-stone-700 hover:bg-rose-50/50 hover:text-rose-800"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
           <Link
             href={data.cta.href}

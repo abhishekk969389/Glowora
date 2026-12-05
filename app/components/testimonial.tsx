@@ -30,7 +30,7 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="mt-6 scroll-mt-20 sm:mt-8 md:mt-10 lg:mt-12"
+      className="mt-8 scroll-mt-20 sm:mt-10 md:mt-12 lg:mt-14"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10 xl:px-6">
         {/* Centered heading (Categories jaisa) */}

@@ -38,12 +38,12 @@ export default function Categories() {
   };
 
   const arrowClass =
-    "absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-rose-100 bg-white text-rose-900 shadow-md transition-colors hover:bg-rose-900 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900";
+    "absolute top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-rose-100 bg-white text-rose-900 shadow-md transition-colors hover:bg-rose-900 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900 sm:flex";
 
   return (
     <section
       id="categories"
-      className="mt-6 scroll-mt-24 sm:mt-8 md:mt-10 lg:mt-12 lg:scroll-mt-28"
+      className="mt-8 scroll-mt-24 sm:mt-10 md:mt-12 lg:mt-14 lg:scroll-mt-28"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10 xl:px-6">
         {/* Centered heading */}
@@ -87,11 +87,11 @@ export default function Categories() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45, delay: Math.min(idx * 0.08, 0.32) }}
-                className="flex w-[75%] shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
+                className="flex w-full shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]"
               >
                 <Link
                   href={cat.href}
-                  className="group flex w-full flex-col overflow-hidden rounded-3xl bg-rose-50 transition-colors duration-300 hover:bg-rose-900 focus-visible:bg-rose-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900"
+                  className="group flex w-full cursor-default flex-col overflow-hidden rounded-3xl bg-rose-50 transition-colors duration-300 hover:bg-rose-900 focus-visible:bg-rose-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-900"
                 >
                   {/* Image */}
                   <div className="relative aspect-[4/5] w-full overflow-hidden bg-rose-100">

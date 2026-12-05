@@ -10,7 +10,7 @@ export default function About() {
   const data: GloworaAboutData = site.about;
   if (!data) return null;
   return (
-    <section id="about" className="mt-6 scroll-mt-24 sm:mt-8 md:mt-10 lg:mt-12 lg:scroll-mt-28">
+    <section id="about" className="mt-8 scroll-mt-24 sm:mt-10 md:mt-12 lg:mt-14 lg:scroll-mt-28">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10 xl:px-6">
         {/* items-stretch: left aur right dono ki height barabar */}
         <div className="grid gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-16">

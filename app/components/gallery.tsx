@@ -43,7 +43,7 @@ export default function Gallery() {
   return (
     <section
       id="gallery"
-      className="mt-6 scroll-mt-24 bg-rose-200 py-6 sm:mt-8 sm:py-8 md:mt-10 md:py-10 lg:mt-12 lg:scroll-mt-28 lg:py-12"
+      className="mt-8 scroll-mt-24 bg-rose-200 py-6 sm:mt-10 sm:py-8 md:mt-12 md:py-10 lg:mt-14 lg:scroll-mt-28 lg:py-12"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10 xl:px-6">
         {/* Centered heading (Categories jaisa) */}
